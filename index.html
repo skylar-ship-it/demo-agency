@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Identity — Creative Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lime:#D2DB76; --lime-lt:#E8EFA0; --lime-dk:#B4BF4A;
+  --pink:#FFC3CC; --pink-lt:#FFE4E9; --pink-dk:#E89DAA;
+  --forest:#28301C; --forest-mid:#3D4A2A; --forest-lt:#566637;
+  --cream:#F8F6F0; --white:#FDFBF7; --stone:#E8E4DC;
+  --taupe:#B5AFA3; --charcoal:#2A2A25;
+  --fd:'Cormorant Garamond',Georgia,serif;
+  --fb:'DM Sans',system-ui,sans-serif;
+  --fm:'Space Mono',monospace;
+  --r-sm:6px; --r-md:14px; --r-lg:20px; --r-pill:999px;
+  --sh-soft:0 2px 20px rgba(40,48,28,.07);
+  --sh-card:0 6px 36px rgba(40,48,28,.11);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{font-family:var(--fb);background:var(--white);color:var(--charcoal);line-height:1.6;font-size:15px;overflow-x:hidden;}
+
+/* ── NAV ── */
+.nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(253,251,247,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--stone);
+  padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.nav-brand{font-family:var(--fd);font-size:1.1rem;font-weight:400;color:var(--forest);letter-spacing:.06em;}
+.nav-scroll{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.nav-scroll::-webkit-scrollbar{display:none;}
+.nav-link{
+  flex-shrink:0;padding:7px 14px;border-radius:var(--r-pill);
+  font-size:11px;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--taupe);text-decoration:none;white-space:nowrap;
+  transition:color .2s,background .2s;
+}
+.nav-link:hover,.nav-link.active{color:var(--forest);background:var(--cream);}
+
+/* ── WRAP ── */
+.wrap{max-width:680px;margin:0 auto;padding:0 20px;}
+
+/* ── SECTIONS ── */
+.sect{padding:60px 0;border-bottom:1px solid var(--stone);}
+.sect:last-child{border-bottom:none;}
+
+/* ── LABELS & TITLES ── */
+.eyebrow{
+  font-family:var(--fm);font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--forest-lt);
+  display:flex;align-items:center;gap:10px;margin-bottom:16px;
+}
+.eyebrow::after{content:'';width:32px;height:1px;background:var(--stone);}
+.sect-title{
+  font-family:var(--fd);font-size:clamp(2rem,8vw,3rem);
+  font-weight:300;line-height:1.1;color:var(--forest);
+  margin-bottom:32px;letter-spacing:-.01em;
+}
+.sect-title em{font-style:italic;}
+
+/* ── HERO ── */
+.hero{
+  min-height:92vh;display:flex;flex-direction:column;
+  justify-content:flex-end;padding:80px 20px 48px;
+  position:relative;overflow:hidden;background:var(--forest);
+}
+.hero-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 90% 10%,rgba(210,219,118,.16) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 50% at 5% 95%,rgba(255,195,204,.12) 0%,transparent 60%);
+}
+.hero-kicker{
+  font-family:var(--fm);font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--lime);margin-bottom:20px;
+  position:relative;z-index:1;
+}
+.hero h1{
+  font-family:var(--fd);font-size:clamp(2.8rem,11vw,5.5rem);
+  font-weight:300;line-height:1.06;color:var(--white);
+  letter-spacing:-.01em;position:relative;z-index:1;margin-bottom:20px;
+}
+.hero h1 em{font-style:italic;color:var(--lime);}
+.hero-sub{
+  font-size:15px;color:rgba(255,255,255,.5);line-height:1.75;
+  max-width:340px;position:relative;z-index:1;margin-bottom:32px;
+}
+.pill-row{display:flex;flex-wrap:wrap;gap:8px;position:relative;z-index:1;}
+.pill{
+  padding:8px 16px;border-radius:var(--r-pill);
+  font-size:11px;letter-spacing:.05em;font-weight:500;
+  font-family:var(--fb);
+}
+.pill-lime{background:var(--lime);color:var(--forest);}
+.pill-pink{background:var(--pink);color:var(--forest);}
+.pill-ghost{border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.5);}
+
+/* ── CARDS ── */
+.card{
+  background:var(--cream);border-radius:var(--r-lg);
+  padding:24px;border:1px solid var(--stone);
+  box-shadow:var(--sh-soft);margin-bottom:12px;
+  transition:box-shadow .25s,transform .25s;
+}
+.card:hover{box-shadow:var(--sh-card);transform:translateY(-2px);}
+.card-lbl{
+  font-family:var(--fm);font-size:9px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--taupe);margin-bottom:10px;
+}
+.card h3{
+  font-family:var(--fd);font-size:1.3rem;font-weight:400;
+  color:var(--forest);margin-bottom:8px;
+}
+.card p{font-size:13px;color:var(--taupe);line-height:1.65;}
+.card-lime{border-top:3px solid var(--lime);}
+.card-pink{border-top:3px solid var(--pink);}
+.card-dark{background:var(--forest);border-color:var(--forest-mid);}
+.card-dark .card-lbl{color:rgba(255,255,255,.35);}
+.card-dark h3{color:var(--lime);}
+.card-dark p{color:rgba(255,255,255,.55);}
+
+/* ── STACK (2-col on wider mobile) ── */
+.stack{display:grid;grid-template-columns:1fr;gap:12px;}
+@media(min-width:480px){.stack-2{grid-template-columns:1fr 1fr;}}
+
+/* ── COLOR PALETTE ── */
+.swatch-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
+@media(min-width:480px){.swatch-row{grid-template-columns:repeat(3,1fr);}}
+.swatch{border-radius:var(--r-md);overflow:hidden;border:1px solid var(--stone);box-shadow:var(--sh-soft);}
+.swatch-chip{height:80px;}
+.swatch-body{padding:10px 12px;background:var(--white);}
+.swatch-name{font-family:var(--fd);font-size:.95rem;font-weight:400;color:var(--forest);display:block;}
+.swatch-hex{font-family:var(--fm);font-size:9px;color:var(--taupe);letter-spacing:.08em;}
+.swatch-role{font-size:10px;color:var(--taupe);margin-top:3px;line-height:1.4;}
+.usage-bar{height:3px;background:var(--stone);border-radius:2px;margin-top:8px;overflow:hidden;}
+.usage-fill{height:100%;border-radius:2px;}
+
+/* ── TYPOGRAPHY ── */
+.type-block{
+  border:1px solid var(--stone);border-radius:var(--r-lg);
+  overflow:hidden;margin-bottom:12px;
+}
+.type-row{
+  padding:20px;border-bottom:1px solid var(--stone);
+}
+.type-row:last-child{border-bottom:none;}
+.type-tag{
+  font-family:var(--fm);font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--taupe);margin-bottom:10px;
+}
+.t-display{font-family:var(--fd);font-size:clamp(2.2rem,9vw,3.5rem);font-weight:300;color:var(--forest);line-height:1.05;}
+.t-display-i{font-family:var(--fd);font-size:clamp(1.5rem,6vw,2.2rem);font-weight:300;font-style:italic;color:var(--forest-lt);line-height:1.1;margin-top:4px;}
+.t-body{font-family:var(--fb);font-size:14px;color:var(--charcoal);line-height:1.7;}
+.t-mono{font-family:var(--fm);font-size:11px;color:var(--forest-lt);letter-spacing:.1em;}
+
+/* ── LOGO DEMOS ── */
+.logo-card{border:1px solid var(--stone);border-radius:var(--r-lg);overflow:hidden;margin-bottom:12px;}
+.logo-stage{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  padding:24px;
+}
+.logo-stage.dk{background:var(--forest);}
+.logo-stage.lt{background:var(--cream);}
+.logo-stage.ac{background:var(--lime);}
+.logo-info{padding:16px 20px;background:var(--white);border-top:1px solid var(--stone);}
+.logo-info h4{font-family:var(--fd);font-size:1rem;font-weight:400;color:var(--forest);margin-bottom:4px;}
+.logo-info p{font-size:12px;color:var(--taupe);line-height:1.55;}
+
+/* ── SOCIAL MOCKS ── */
+.social-scroll{
+  display:flex;gap:12px;overflow-x:auto;
+  padding:4px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+  margin:0 -20px;padding-left:20px;padding-right:20px;
+}
+.social-scroll::-webkit-scrollbar{display:none;}
+.s-mock{
+  flex-shrink:0;width:180px;border-radius:var(--r-md);overflow:hidden;
+  box-shadow:var(--sh-card);
+}
+.s-mock-inner{width:180px;height:180px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;}
+.s-mock-inner.sq-tall{height:240px;}
+.s-cap{padding:10px 12px;background:var(--white);border-top:1px solid var(--stone);font-size:10px;color:var(--taupe);}
+
+/* ── SITE PREVIEW ── */
+.site-wrap{border:1px solid var(--stone);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-card);}
+.site-bar{background:var(--stone);padding:9px 14px;display:flex;align-items:center;gap:7px;}
+.site-dot{width:9px;height:9px;border-radius:50%;}
+.site-url{
+  flex:1;background:var(--white);border-radius:4px;
+  padding:3px 10px;font-family:var(--fm);font-size:9px;color:var(--taupe);
+}
+.site-hero{background:var(--forest);padding:28px 20px 24px;}
+.site-nav-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;}
+.site-logo-t{font-family:var(--fd);font-size:1rem;color:var(--white);letter-spacing:.12em;}
+.site-btn{
+  background:var(--lime);color:var(--forest);border:none;
+  border-radius:var(--r-pill);padding:8px 16px;
+  font-family:var(--fb);font-size:10px;letter-spacing:.05em;font-weight:500;cursor:pointer;
+}
+.site-kicker{font-family:var(--fm);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--lime);margin-bottom:10px;}
+.site-h1{font-family:var(--fd);font-size:clamp(1.6rem,7vw,2.8rem);font-weight:300;color:var(--white);line-height:1.1;margin-bottom:10px;}
+.site-h1 em{font-style:italic;color:var(--lime);}
+.site-sub{font-size:12px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:18px;}
+.site-ctas{display:flex;gap:8px;flex-wrap:wrap;}
+.site-btn-g{
+  background:transparent;color:rgba(255,255,255,.55);
+  border:1px solid rgba(255,255,255,.2);border-radius:var(--r-pill);
+  padding:8px 16px;font-family:var(--fb);font-size:10px;cursor:pointer;
+}
+.site-svc{background:var(--cream);padding:20px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.svc-card{background:var(--white);border-radius:var(--r-md);padding:14px;border:1px solid var(--stone);}
+.svc-dot{width:28px;height:28px;border-radius:7px;margin-bottom:10px;}
+.svc-t{font-family:var(--fd);font-size:.9rem;color:var(--forest);margin-bottom:4px;}
+.svc-d{font-size:10px;color:var(--taupe);line-height:1.5;}
+
+/* ── VOICE ── */
+.voice-item{
+  padding:12px 14px;border-radius:var(--r-md);
+  font-size:13px;line-height:1.55;margin-bottom:8px;
+}
+.v-do{background:rgba(210,219,118,.14);border-left:3px solid var(--lime-dk);}
+.v-dont{background:rgba(255,195,204,.18);border-left:3px solid var(--pink-dk);}
+.v-head{
+  font-family:var(--fm);font-size:9px;letter-spacing:.2em;
+  text-transform:uppercase;margin-bottom:12px;
+}
+.v-do-head{color:var(--forest-lt);}
+.v-dont-head{color:var(--taupe);}
+
+/* ── DIRECTION TABS ── */
+.dir-tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:24px;}
+.dir-tabs::-webkit-scrollbar{display:none;}
+.dir-tab{
+  flex-shrink:0;padding:9px 18px;border-radius:var(--r-pill);
+  font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  cursor:pointer;border:1px solid var(--stone);
+  background:transparent;color:var(--taupe);
+  font-family:var(--fb);transition:all .2s;white-space:nowrap;
+}
+.dir-tab.on{background:var(--forest);border-color:var(--forest);color:var(--cream);}
+.dir-panel{display:none;}
+.dir-panel.on{display:block;}
+
+.dir-card{border:1px solid var(--stone);border-radius:var(--r-lg);overflow:hidden;margin-bottom:12px;}
+.dir-head{padding:28px 20px;}
+.dir-head.a{background:var(--forest);}
+.dir-head.b{background:var(--lime);}
+.dir-head.c{background:var(--pink-lt);}
+.dir-name{font-family:var(--fd);font-size:clamp(1.8rem,7vw,2.8rem);font-weight:300;margin-bottom:4px;}
+.dir-head.a .dir-name{color:var(--lime);}
+.dir-head.b .dir-name{color:var(--forest);}
+.dir-head.c .dir-name{color:var(--forest);}
+.dir-sub{font-family:var(--fd);font-style:italic;font-size:.95rem;line-height:1.5;}
+.dir-head.a .dir-sub{color:rgba(255,255,255,.4);}
+.dir-head.b .dir-sub{color:var(--forest-lt);}
+.dir-head.c .dir-sub{color:var(--taupe);}
+.dir-tag{font-family:var(--fm);font-size:9px;letter-spacing:.2em;text-transform:uppercase;margin-bottom:6px;}
+.dir-head.a .dir-tag{color:rgba(255,255,255,.35);}
+.dir-head.b .dir-tag{color:var(--forest-lt);}
+.dir-head.c .dir-tag{color:var(--taupe);}
+.dir-body{padding:20px;background:var(--white);}
+.dir-col-lbl{font-family:var(--fm);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);margin-bottom:10px;margin-top:18px;}
+.dir-col-lbl:first-child{margin-top:0;}
+.dir-li{
+  font-size:13px;color:var(--charcoal);padding:7px 0;
+  border-bottom:1px solid var(--stone);display:flex;gap:8px;align-items:baseline;line-height:1.5;
+}
+.dir-li::before{content:'—';color:var(--taupe);flex-shrink:0;}
+.dir-li:last-child{border-bottom:none;}
+.palette-mini{display:flex;gap:6px;margin-top:14px;}
+.pd{width:28px;height:28px;border-radius:50%;border:1px solid rgba(0,0,0,.07);}
+
+/* ── TOKENS TABLE ── */
+.tok-wrap{border:1px solid var(--stone);border-radius:var(--r-lg);overflow:hidden;}
+.tok-row{
+  display:grid;grid-template-columns:1fr 1fr;
+  padding:12px 16px;border-bottom:1px solid var(--stone);gap:8px;align-items:center;
+}
+.tok-row:last-child{border-bottom:none;}
+.tok-row:hover{background:var(--cream);}
+.tok-key{font-family:var(--fm);font-size:10px;color:var(--forest-lt);letter-spacing:.04em;}
+.tok-val{font-family:var(--fm);font-size:10px;color:var(--taupe);text-align:right;}
+.tok-head{
+  background:var(--cream);padding:10px 16px;
+  font-family:var(--fm);font-size:9px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--taupe);
+  border-bottom:2px solid var(--stone);
+  display:grid;grid-template-columns:1fr 1fr;
+}
+
+/* ── SPACING VIZ ── */
+.sp-row{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:8px;}
+.sp-item{display:flex;flex-direction:column;align-items:center;gap:6px;}
+.sp-bar{background:var(--lime);border-radius:3px;min-width:32px;}
+.sp-lbl{font-family:var(--fm);font-size:9px;color:var(--taupe);text-align:center;}
+
+/* ── FINAL REC ── */
+.rec-block{
+  background:var(--forest);border-radius:var(--r-lg);
+  padding:36px 24px;position:relative;overflow:hidden;margin-top:0;
+}
+.rec-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 50% at 90% 10%,rgba(210,219,118,.13) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 40% at 5% 95%,rgba(255,195,204,.09) 0%,transparent 60%);
+}
+.rec-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--lime);color:var(--forest);border-radius:var(--r-pill);
+  padding:7px 16px;font-size:10px;letter-spacing:.1em;
+  text-transform:uppercase;font-weight:600;margin-bottom:16px;
+  position:relative;z-index:1;
+}
+.rec-block .sect-title{color:var(--white);position:relative;z-index:1;}
+.rec-block .sect-title em{color:var(--lime);}
+.rec-p{
+  font-size:14px;color:rgba(255,255,255,.6);line-height:1.78;
+  position:relative;z-index:1;margin-bottom:14px;
+}
+.rec-quote{
+  border-left:2px solid var(--lime);padding-left:16px;
+  font-family:var(--fd);font-style:italic;font-size:1rem;
+  color:rgba(255,255,255,.75);line-height:1.65;
+  position:relative;z-index:1;margin-top:20px;
+}
+.rec-eyebrow{
+  font-family:var(--fm);font-size:9px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--lime);margin-bottom:12px;
+  position:relative;z-index:1;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--forest);color:rgba(255,255,255,.3);
+  padding:28px 20px;font-family:var(--fm);font-size:9px;
+  letter-spacing:.08em;text-align:center;line-height:2;
+}
+
+/* ── UTILITY ── */
+.mt8{margin-top:8px;} .mt16{margin-top:16px;} .mt24{margin-top:24px;} .mt32{margin-top:32px;}
+.divider{border:none;border-top:1px solid var(--stone);margin:24px 0;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <span class="nav-brand">Folio Studio</span>
+  <div class="nav-scroll">
+    <a class="nav-link" href="#identity">Identity</a>
+    <a class="nav-link" href="#color">Color</a>
+    <a class="nav-link" href="#type">Type</a>
+    <a class="nav-link" href="#logo">Logo</a>
+    <a class="nav-link" href="#social">Social</a>
+    <a class="nav-link" href="#web">Web</a>
+    <a class="nav-link" href="#directions">Directions</a>
+    <a class="nav-link" href="#rec">Final Rec</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-bg"></div>
+  <p class="hero-kicker">Creative Agency — Brand Identity System</p>
+  <h1>Where <em>strategy</em> looks like art.</h1>
+  <p class="hero-sub">A complete visual identity built on three colors that hold contradiction beautifully — earthy and electric, soft and sharp.</p>
+  <div class="pill-row">
+    <span class="pill pill-lime">Lime #D2DB76</span>
+    <span class="pill pill-pink">Blush #FFC3CC</span>
+    <span class="pill pill-ghost">Forest #28301C</span>
+  </div>
+</header>
+
+<!-- ── 01 IDENTITY ── -->
+<div class="wrap" id="identity">
+  <section class="sect">
+    <p class="eyebrow">01 — Brand Foundation</p>
+    <h2 class="sect-title">The <em>positioning</em></h2>
+
+    <div class="card card-dark">
+      <p class="card-lbl">Mission</p>
+      <h3>We make brands impossible to scroll past.</h3>
+      <p>We fuse editorial instinct with strategic discipline — helping modern brands occupy the cultural conversation, not just the feed.</p>
+    </div>
+
+    <div class="card card-lime">
+      <p class="card-lbl">Vision</p>
+      <h3>A world where good taste and good ROI are the same sentence.</h3>
+      <p>We exist to prove that beauty isn't the opposite of performance. It's the mechanism.</p>
+    </div>
+
+    <div class="stack stack-2 mt16">
+      <div class="card">
+        <p class="card-lbl">Archetype</p>
+        <h3>Creator × Sage</h3>
+        <p>We build something beautiful and know exactly why it works. Both archetypes, always in tension.</p>
+      </div>
+      <div class="card">
+        <p class="card-lbl">Positioning</p>
+        <h3>Premium but never precious.</h3>
+        <p>Aspirational without being untouchable. Ambition translated into aesthetics that convert.</p>
+      </div>
+    </div>
+
+    <div class="card card-pink mt16">
+      <p class="card-lbl">5 Personality Traits</p>
+      <h3>Editorial. Instinctive. Warm. Rigorous. Quiet.</h3>
+      <p>We have a point of view without being loud about it. Our confidence shows in restraint.</p>
+    </div>
+
+    <div class="card mt16">
+      <p class="card-lbl">Competitive Set</p>
+      <h3>NoGood meets Rhode</h3>
+      <p>The strategic precision of a performance agency with the visual language of a luxury fashion brand. Data-native. Taste-forward.</p>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- Voice -->
+    <p class="eyebrow">Brand Voice</p>
+
+    <p class="v-head v-do-head">✦ We Sound Like</p>
+    <div class="voice-item v-do">"Results that look like they belong in a magazine."</div>
+    <div class="voice-item v-do">"We don't post. We place."</div>
+    <div class="voice-item v-do">"Quiet luxury. Loud metrics."</div>
+    <div class="voice-item v-do">"Strategy is the brief. Aesthetics are the answer."</div>
+
+    <p class="v-head v-dont-head mt24">✗ We Don't Sound Like</p>
+    <div class="voice-item v-dont">"We'll 10x your engagement! 🚀🔥"</div>
+    <div class="voice-item v-dont">"Affordable packages for every budget!"</div>
+    <div class="voice-item v-dont">"Content is king — let us handle your content game!"</div>
+  </section>
+</div>
+
+<!-- ── 02 COLOR ── -->
+<div class="wrap" id="color">
+  <section class="sect">
+    <p class="eyebrow">02 — Color System</p>
+    <h2 class="sect-title">A palette that <em>earns</em> its tension</h2>
+
+    <div class="swatch-row">
+      <div class="swatch">
+        <div class="swatch-chip" style="background:#D2DB76;"></div>
+        <div class="swatch-body">
+          <span class="swatch-name">Lime</span>
+          <span class="swatch-hex">#D2DB76</span>
+          <div class="swatch-role">Primary accent · CTAs · Hover</div>
+          <div class="usage-bar"><div class="usage-fill" style="width:25%;background:#D2DB76;"></div></div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-chip" style="background:#FFC3CC;"></div>
+        <div class="swatch-body">
+          <span class="swatch-name">Blush</span>
+          <span class="swatch-hex">#FFC3CC</span>
+          <div class="swatch-role">Secondary · Warmth · Feminine</div>
+          <div class="usage-bar"><div class="usage-fill" style="width:15%;background:#FFC3CC;"></div></div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-chip" style="background:#28301C;"></div>
+        <div class="swatch-body">
+          <span class="swatch-name">Forest</span>
+          <span class="swatch-hex">#28301C</span>
+          <div class="swatch-role">Primary dark · Hero BG · Authority</div>
+          <div class="usage-bar"><div class="usage-fill" style="width:65%;background:#28301C;"></div></div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-chip" style="background:#F8F6F0;border-bottom:1px solid #E8E4DC;"></div>
+        <div class="swatch-body">
+          <span class="swatch-name">Cream</span>
+          <span class="swatch-hex">#F8F6F0</span>
+          <div class="swatch-role">Section BG · Cards · Breathing room</div>
+          <div class="usage-bar"><div class="usage-fill" style="width:40%;background:#B5AFA3;"></div></div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-chip" style="background:#E8E4DC;"></div>
+        <div class="swatch-body">
+          <span class="swatch-name">Stone</span>
+          <span class="swatch-hex">#E8E4DC</span>
+          <div class="swatch-role">Borders · Dividers · Structure</div>
+          <div class="usage-bar"><div class="usage-fill" style="width:10%;background:#B5AFA3;"></div></div>
+        </div>
+      </div>
+      <div class="swatch">
+        <div class="swatch-chip" style="background:#2A2A25;"></div>
+        <div class="swatch-body">
+          <span class="swatch-name">Ink</span>
+          <span class="swatch-hex">#2A2A25</span>
+          <div class="swatch-role">Body text · Headings on light</div>
+          <div class="usage-bar"><div class="usage-fill" style="width:20%;background:#2A2A25;"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stack stack-2 mt24">
+      <div class="card">
+        <p class="card-lbl">60% — Neutral Base</p>
+        <h3>Cream + Warm White</h3>
+        <p>Lets brand colors breathe and feel editorial rather than costume-y.</p>
+      </div>
+      <div class="card">
+        <p class="card-lbl">25% — Forest Anchor</p>
+        <h3>Deep Forest</h3>
+        <p>Hero BGs, CTAs, logo lockups. The weight that makes everything intentional.</p>
+      </div>
+      <div class="card">
+        <p class="card-lbl">15% — Accent</p>
+        <h3>Lime + Blush</h3>
+        <p>Lime for CTAs and highlights. Blush for warmth and feminine counterbalance.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 03 TYPOGRAPHY ── -->
+<div class="wrap" id="type">
+  <section class="sect">
+    <p class="eyebrow">03 — Typography</p>
+    <h2 class="sect-title">Type that has <em>posture</em></h2>
+
+    <div class="type-block">
+      <div class="type-row">
+        <p class="type-tag">Cormorant Garamond — Display</p>
+        <div class="t-display">The art of<br>strategy.</div>
+        <div class="t-display-i">Beautiful. Measurable.</div>
+      </div>
+      <div class="type-row">
+        <p class="type-tag">DM Sans — Body & UI</p>
+        <p class="t-body">We work with brands who believe the line between art and strategy is the most interesting place to live. Our methodology is built on the tension between taste and performance.</p>
+        <p class="t-body mt8" style="color:var(--taupe);font-size:12px;">Services — Work — About — Contact</p>
+      </div>
+      <div class="type-row">
+        <p class="type-tag">Space Mono — Labels & Data</p>
+        <p class="t-mono">CASE STUDY — 01</p>
+        <p class="t-mono mt8" style="font-size:10px;color:var(--taupe);">+342% ENGAGEMENT — Q4 2025</p>
+      </div>
+    </div>
+
+    <div class="stack stack-2 mt16">
+      <div class="card">
+        <p class="card-lbl">Type Scale</p>
+        <p style="font-family:var(--fm);font-size:10px;line-height:2.1;color:var(--charcoal);">
+          D1 72px / 300<br>
+          D2 48px / 300<br>
+          H3 32px / 400<br>
+          H4 24px / 500<br>
+          Body 16px / 300<br>
+          Small 13px / 400<br>
+          Label 10px Mono
+        </p>
+      </div>
+      <div class="card">
+        <p class="card-lbl">Social & Decks</p>
+        <h3>Consistent trio</h3>
+        <p>Cormorant for quotes on imagery. DM Sans for captions. Space Mono for stats. Same trio across all materials.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 04 LOGO ── -->
+<div class="wrap" id="logo">
+  <section class="sect">
+    <p class="eyebrow">04 — Logo Concepts</p>
+    <h2 class="sect-title">Three ways to <em>sign</em> the work</h2>
+
+    <!-- Concept A -->
+    <div class="logo-card">
+      <div class="logo-stage dk">
+        <div style="text-align:center;">
+          <div style="font-family:var(--fd);font-size:1.7rem;font-weight:300;color:var(--white);letter-spacing:.24em;text-transform:uppercase;">FOLIO</div>
+          <div style="width:100px;height:1px;background:var(--lime);margin:10px auto;"></div>
+          <div style="font-family:var(--fm);font-size:8px;letter-spacing:.26em;color:rgba(255,255,255,.35);text-transform:uppercase;">Creative Agency</div>
+        </div>
+      </div>
+      <div class="logo-info">
+        <h4>A — Editorial Wordmark</h4>
+        <p>Wide-tracked uppercase serif with a lime rule below. Reads like a fashion masthead. The rule becomes a signature across all materials.</p>
+      </div>
+    </div>
+
+    <!-- Concept B -->
+    <div class="logo-card">
+      <div class="logo-stage ac">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="20" stroke="#28301C" stroke-width="1.5" fill="none"/>
+            <path d="M12 22 C12 16, 22 12, 32 22 C22 32, 12 28, 12 22Z" fill="#28301C"/>
+          </svg>
+          <div>
+            <div style="font-family:var(--fd);font-size:1.3rem;font-weight:300;color:var(--forest);letter-spacing:.06em;">Folio</div>
+            <div style="font-family:var(--fm);font-size:8px;letter-spacing:.2em;color:var(--forest-lt);text-transform:uppercase;">Studio</div>
+          </div>
+        </div>
+      </div>
+      <div class="logo-info">
+        <h4>B — Mark + Wordmark</h4>
+        <p>Organic leaf-in-circle mark with mixed-case serif. The mark stands alone on social profiles, pins, and packaging.</p>
+      </div>
+    </div>
+
+    <!-- Concept C -->
+    <div class="logo-card">
+      <div class="logo-stage lt">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+          <div style="width:64px;height:64px;border-radius:50%;background:var(--forest);display:flex;align-items:center;justify-content:center;">
+            <span style="font-family:var(--fd);font-size:1.7rem;font-weight:300;color:var(--lime);">F</span>
+          </div>
+          <div style="font-family:var(--fm);font-size:8px;letter-spacing:.25em;color:var(--taupe);text-transform:uppercase;">Creative Agency</div>
+        </div>
+      </div>
+      <div class="logo-info">
+        <h4>C — Monogram</h4>
+        <p>Single initial in Cormorant on forest circle. Maximally versatile — app icon, profile pic, wax seal, embossed stationery.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 05 SOCIAL ── -->
+<div class="wrap" id="social">
+  <section class="sect">
+    <p class="eyebrow">05 — Social Design System</p>
+    <h2 class="sect-title">The feed as <em>portfolio</em></h2>
+
+    <div class="social-scroll">
+      <!-- Testimonial -->
+      <div class="s-mock">
+        <div class="s-mock-inner" style="background:var(--forest);">
+          <div style="font-family:var(--fm);font-size:8px;letter-spacing:.2em;color:var(--lime);text-transform:uppercase;">Case Study</div>
+          <div>
+            <div style="font-family:var(--fd);font-size:1.05rem;font-weight:300;color:var(--white);line-height:1.3;margin-bottom:10px;">"They made our brand feel like a magazine."</div>
+            <div style="width:30px;height:1px;background:var(--lime);margin-bottom:7px;"></div>
+            <div style="font-size:9px;color:rgba(255,255,255,.4);">— Fashion Founder</div>
+          </div>
+        </div>
+        <div class="s-cap">Testimonial · 1:1 Feed</div>
+      </div>
+
+      <!-- Stat -->
+      <div class="s-mock">
+        <div class="s-mock-inner" style="background:var(--lime);align-items:center;justify-content:center;text-align:center;">
+          <div style="font-family:var(--fd);font-size:3rem;font-weight:300;color:var(--forest);line-height:1;">+342%</div>
+          <div style="font-family:var(--fm);font-size:8px;letter-spacing:.18em;color:var(--forest-lt);text-transform:uppercase;margin-top:6px;">Engagement</div>
+          <div style="width:30px;height:1px;background:var(--forest-lt);margin:10px auto;"></div>
+          <div style="font-size:9px;color:var(--forest);">Q4 — Fashion Client</div>
+        </div>
+        <div class="s-cap">Stats Carousel · Slide 2</div>
+      </div>
+
+      <!-- Reel cover -->
+      <div class="s-mock">
+        <div class="s-mock-inner sq-tall" style="background:var(--forest);">
+          <div style="font-family:var(--fm);font-size:8px;letter-spacing:.18em;color:var(--lime);text-transform:uppercase;">New Video</div>
+          <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+            <div style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(210,219,118,.4);display:flex;align-items:center;justify-content:center;">
+              <div style="width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:13px solid var(--lime);margin-left:3px;"></div>
+            </div>
+          </div>
+          <div style="font-family:var(--fd);font-size:.95rem;font-weight:300;color:var(--white);line-height:1.3;">How we built a brand people covet</div>
+        </div>
+        <div class="s-cap">Reel Cover · 9:16</div>
+      </div>
+
+      <!-- Story -->
+      <div class="s-mock">
+        <div class="s-mock-inner sq-tall" style="background:var(--pink-lt);justify-content:space-between;">
+          <div style="font-family:var(--fm);font-size:8px;letter-spacing:.18em;color:var(--taupe);text-transform:uppercase;">Services</div>
+          <div>
+            <div style="font-family:var(--fd);font-size:1.1rem;font-weight:300;font-style:italic;color:var(--forest);line-height:1.2;margin-bottom:12px;">What we actually do</div>
+            <div style="display:flex;flex-direction:column;gap:6px;">
+              <div style="background:var(--white);border-radius:7px;padding:8px 11px;font-size:9px;color:var(--charcoal);">Content Strategy</div>
+              <div style="background:var(--white);border-radius:7px;padding:8px 11px;font-size:9px;color:var(--charcoal);">Visual Identity</div>
+              <div style="background:var(--forest);border-radius:7px;padding:8px 11px;font-size:9px;color:var(--lime);">Paid Social</div>
+            </div>
+          </div>
+          <div style="font-family:var(--fm);font-size:7px;color:var(--taupe);letter-spacing:.14em;text-transform:uppercase;">Swipe up ↑</div>
+        </div>
+        <div class="s-cap">Story Template</div>
+      </div>
+    </div>
+
+    <div class="stack stack-2 mt16">
+      <div class="card">
+        <p class="card-lbl">Grid Strategy</p>
+        <h3>Rotate every 3rd</h3>
+        <p>Forest dark → Lime accent → Cream/blush. Cohesive grid without looking formulaic.</p>
+      </div>
+      <div class="card">
+        <p class="card-lbl">Photography</p>
+        <h3>Organic luxury</h3>
+        <p>Warm tones, natural light, slight grain, negative space. Think Rhode's Instagram — editorial, never artificial.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 06 WEBSITE ── -->
+<div class="wrap" id="web">
+  <section class="sect">
+    <p class="eyebrow">06 — Website Design System</p>
+    <h2 class="sect-title">The homepage as <em>proof</em></h2>
+
+    <div class="site-wrap">
+      <div class="site-bar">
+        <div class="site-dot" style="background:#FF5F57;"></div>
+        <div class="site-dot" style="background:#FFBD2E;"></div>
+        <div class="site-dot" style="background:#28CA41;"></div>
+        <div class="site-url">foliostudio.co</div>
+      </div>
+      <div class="site-hero">
+        <div class="site-nav-row">
+          <div class="site-logo-t">FOLIO</div>
+          <button class="site-btn">Start a Project →</button>
+        </div>
+        <div class="site-kicker">Creative Agency</div>
+        <div class="site-h1">We make brands<br><em>impossible to scroll past.</em></div>
+        <div class="site-sub">Strategy that looks like art. Content that converts like science.</div>
+        <div class="site-ctas">
+          <button class="site-btn">See Our Work</button>
+          <button class="site-btn-g">Our Process →</button>
+        </div>
+      </div>
+      <div class="site-svc">
+        <div class="svc-card">
+          <div class="svc-dot" style="background:var(--lime);"></div>
+          <div class="svc-t">Content Strategy</div>
+          <div class="svc-d">Built around cultural moments, not just posting schedules.</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-dot" style="background:var(--pink);"></div>
+          <div class="svc-t">Visual Identity</div>
+          <div class="svc-d">Brand systems designed for the scroll, not the board room.</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-dot" style="background:var(--forest);"></div>
+          <div class="svc-t">Paid Social</div>
+          <div class="svc-d">Campaigns that don't sacrifice aesthetic for the algorithm.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt16">
+      <p class="card-lbl">Page Order</p>
+      <p style="font-family:var(--fm);font-size:10px;line-height:2.2;color:var(--charcoal);">
+        01 — Hero (Forest BG)<br>
+        02 — Services (Cream BG)<br>
+        03 — Featured Work<br>
+        04 — Stats Bar (Lime BG)<br>
+        05 — Process (White)<br>
+        06 — Testimonials (Forest)<br>
+        07 — CTA (Lime BG)
+      </p>
+    </div>
+
+    <div class="card mt16">
+      <p class="card-lbl">Button System</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+        <button style="background:var(--forest);color:var(--lime);border:none;border-radius:var(--r-pill);padding:12px 22px;font-family:var(--fb);font-size:12px;letter-spacing:.05em;cursor:pointer;text-align:left;">Primary — Forest + Lime Text</button>
+        <button style="background:var(--lime);color:var(--forest);border:none;border-radius:var(--r-pill);padding:12px 22px;font-family:var(--fb);font-size:12px;letter-spacing:.05em;cursor:pointer;text-align:left;">Secondary — Lime BG</button>
+        <button style="background:transparent;color:var(--forest);border:1px solid var(--stone);border-radius:var(--r-pill);padding:12px 22px;font-family:var(--fb);font-size:12px;letter-spacing:.05em;cursor:pointer;text-align:left;">Ghost — Border Only</button>
+      </div>
+    </div>
+
+    <div class="card mt16">
+      <p class="card-lbl">Hover & Motion</p>
+      <p style="font-family:var(--fm);font-size:10px;line-height:2.2;color:var(--charcoal);">
+        Cards: translateY(−3px) + shadow<br>
+        Links: color fade 200ms ease<br>
+        Sections: fade-up on scroll<br>
+        Images: scale(1.03) on hover<br>
+        Buttons: bg fade 150ms
+      </p>
+    </div>
+  </section>
+</div>
+
+<!-- ── 07 DIRECTIONS ── -->
+<div class="wrap" id="directions">
+  <section class="sect">
+    <p class="eyebrow">07 — Creative Directions</p>
+    <h2 class="sect-title">Three ways to <em>inhabit</em> this</h2>
+
+    <div class="dir-tabs">
+      <button class="dir-tab on" onclick="switchDir('a',this)">A — Luxury Editorial</button>
+      <button class="dir-tab" onclick="switchDir('b',this)">B — Modern Fashion Agency</button>
+      <button class="dir-tab" onclick="switchDir('c',this)">C — Organic Studio</button>
+    </div>
+
+    <!-- A -->
+    <div class="dir-panel on" id="dir-a">
+      <div class="dir-card">
+        <div class="dir-head a">
+          <div class="dir-tag">Direction A</div>
+          <div class="dir-name">Luxury Editorial</div>
+          <div class="dir-sub">"Like if Vogue ran a creative agency."</div>
+        </div>
+        <div class="dir-body">
+          <div class="dir-col-lbl">Why It Works</div>
+          <div class="dir-li">Forest dominant creates immediate authority and premium positioning</div>
+          <div class="dir-li">Cormorant at scale reads as fashion-editorial instantly — no explaining needed</div>
+          <div class="dir-li">Lime sparingly used makes it feel precious rather than playful</div>
+          <div class="dir-li">Directly competes visually with Rhode, Reformation, SKIMS aesthetics</div>
+
+          <div class="dir-col-lbl">Execution</div>
+          <div class="dir-li">80% forest dark, 15% cream, 5% lime accent</div>
+          <div class="dir-li">All-caps wide tracking + italic Cormorant for emotional moments</div>
+          <div class="dir-li">Social: dark grid, one lime post every 6 frames</div>
+          <div class="dir-li">Website: almost entirely Forest + Cream. Zero pink in main UI.</div>
+
+          <div class="dir-col-lbl">Color Hierarchy</div>
+          <div class="palette-mini">
+            <div class="pd" style="background:#28301C;" title="Forest 65%"></div>
+            <div class="pd" style="background:#F8F6F0;" title="Cream 25%"></div>
+            <div class="pd" style="background:#D2DB76;" title="Lime 10%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B -->
+    <div class="dir-panel" id="dir-b">
+      <div class="dir-card">
+        <div class="dir-head b">
+          <div class="dir-tag">Direction B</div>
+          <div class="dir-name">Modern Fashion Agency</div>
+          <div class="dir-sub">"NoGood if they had a fashion editor on staff."</div>
+        </div>
+        <div class="dir-body">
+          <div class="dir-col-lbl">Why It Works</div>
+          <div class="dir-li">Lime dominant feels fresh, trend-aware, and Gen-Z coded</div>
+          <div class="dir-li">Balances performance agency energy with aesthetic sensibility</div>
+          <div class="dir-li">Blush pink adds approachability without softening the edge</div>
+          <div class="dir-li">High Instagram recognizability — distinctive grid from the first frame</div>
+
+          <div class="dir-col-lbl">Execution</div>
+          <div class="dir-li">Lime as hero section + CTA background color</div>
+          <div class="dir-li">DM Sans leading — more minimal, less editorial weight</div>
+          <div class="dir-li">Forest used as text on lime, not as background</div>
+          <div class="dir-li">Website: light, airy — cream dominant with lime punctuation</div>
+
+          <div class="dir-col-lbl">Color Hierarchy</div>
+          <div class="palette-mini">
+            <div class="pd" style="background:#D2DB76;"></div>
+            <div class="pd" style="background:#F8F6F0;border:1px solid #ddd;"></div>
+            <div class="pd" style="background:#28301C;"></div>
+            <div class="pd" style="background:#FFC3CC;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C -->
+    <div class="dir-panel" id="dir-c">
+      <div class="dir-card">
+        <div class="dir-head c">
+          <div class="dir-tag">Direction C</div>
+          <div class="dir-name">Organic Studio</div>
+          <div class="dir-sub">"A brand built in the countryside running your Instagram."</div>
+        </div>
+        <div class="dir-body">
+          <div class="dir-col-lbl">Why It Works</div>
+          <div class="dir-li">Blush dominant creates warmth and radical approachability</div>
+          <div class="dir-li">Ideal for food, wellness, beauty, skincare, and female-founded brands</div>
+          <div class="dir-li">Colors read as entirely natural — garden-adjacent, tactile</div>
+          <div class="dir-li">Pinterest-native visual language — highest saveability of the three</div>
+
+          <div class="dir-col-lbl">Execution</div>
+          <div class="dir-li">Blush as dominant section BG and card backgrounds</div>
+          <div class="dir-li">Cormorant italic heavy — poetic, diary-like emotional register</div>
+          <div class="dir-li">Forest used only as text — never as a background in this direction</div>
+          <div class="dir-li">Textures: linen, paper grain, pressed botanicals in all photography</div>
+
+          <div class="dir-col-lbl">Color Hierarchy</div>
+          <div class="palette-mini">
+            <div class="pd" style="background:#FFC3CC;"></div>
+            <div class="pd" style="background:#FDFBF7;border:1px solid #ddd;"></div>
+            <div class="pd" style="background:#28301C;"></div>
+            <div class="pd" style="background:#D2DB76;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 08 TOKENS ── -->
+<div class="wrap">
+  <section class="sect">
+    <p class="eyebrow">08 — Design Tokens</p>
+    <h2 class="sect-title">The <em>system</em> behind the system</h2>
+
+    <div class="tok-wrap">
+      <div class="tok-head"><span>Token</span><span style="text-align:right;">Value</span></div>
+      <div class="tok-row"><span class="tok-key">--color-primary</span><span class="tok-val">#28301C</span></div>
+      <div class="tok-row"><span class="tok-key">--color-accent-1</span><span class="tok-val">#D2DB76</span></div>
+      <div class="tok-row"><span class="tok-key">--color-accent-2</span><span class="tok-val">#FFC3CC</span></div>
+      <div class="tok-row"><span class="tok-key">--color-bg</span><span class="tok-val">#FDFBF7</span></div>
+      <div class="tok-row"><span class="tok-key">--color-bg-alt</span><span class="tok-val">#F8F6F0</span></div>
+      <div class="tok-row"><span class="tok-key">--font-display</span><span class="tok-val">Cormorant Garamond</span></div>
+      <div class="tok-row"><span class="tok-key">--font-body</span><span class="tok-val">DM Sans</span></div>
+      <div class="tok-row"><span class="tok-key">--font-mono</span><span class="tok-val">Space Mono</span></div>
+      <div class="tok-row"><span class="tok-key">--radius-pill</span><span class="tok-val">999px</span></div>
+      <div class="tok-row"><span class="tok-key">--radius-lg</span><span class="tok-val">20px</span></div>
+      <div class="tok-row"><span class="tok-key">--radius-md</span><span class="tok-val">14px</span></div>
+      <div class="tok-row"><span class="tok-key">--shadow-soft</span><span class="tok-val">0 2px 20px .07</span></div>
+      <div class="tok-row"><span class="tok-key">--shadow-card</span><span class="tok-val">0 6px 36px .11</span></div>
+      <div class="tok-row"><span class="tok-key">--space-unit</span><span class="tok-val">8px base</span></div>
+      <div class="tok-row"><span class="tok-key">--transition</span><span class="tok-val">0.2s ease</span></div>
+    </div>
+
+    <p style="font-family:var(--fm);font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);margin:24px 0 10px;">Spacing Scale</p>
+    <div class="sp-row">
+      <div class="sp-item"><div class="sp-bar" style="height:4px;"></div><div class="sp-lbl">4</div></div>
+      <div class="sp-item"><div class="sp-bar" style="height:8px;"></div><div class="sp-lbl">8</div></div>
+      <div class="sp-item"><div class="sp-bar" style="height:16px;"></div><div class="sp-lbl">16</div></div>
+      <div class="sp-item"><div class="sp-bar" style="height:32px;"></div><div class="sp-lbl">32</div></div>
+      <div class="sp-item"><div class="sp-bar" style="height:64px;"></div><div class="sp-lbl">64</div></div>
+      <div class="sp-item"><div class="sp-bar" style="height:96px;"></div><div class="sp-lbl">96</div></div>
+    </div>
+  </section>
+</div>
+
+<!-- ── 09 FINAL REC ── -->
+<div class="wrap" id="rec">
+  <section class="sect" style="border-bottom:none;">
+    <div class="rec-block">
+      <div class="rec-bg"></div>
+      <div class="rec-eyebrow">09 — Final Recommendation</div>
+      <div class="rec-badge">✦ Recommended Direction</div>
+      <h2 class="sect-title">Direction A: <em>Luxury Editorial</em></h2>
+      <p class="rec-p">The strongest direction for a creative agency competing with NoGood, Social Savannah, and Fohr isn't the friendliest one — it's the most <em style="color:rgba(255,255,255,.85);">memorable</em> one. Direction A occupies the rarest position in the market: a creative agency that looks like the brands it wants to attract.</p>
+      <p class="rec-p">The deep forest dominance signals authority, creative confidence, and premium positioning without announcing it. Lime becomes precious because it's restrained — which is exactly how luxury works.</p>
+      <p class="rec-p">Cormorant Garamond at scale does something no sans-serif agency can copy quickly: it creates immediate fashion-editorial authority. Set against dark backgrounds, it reads like a Vogue masthead.</p>
+      <div class="rec-quote">The brands you want to attract are already making hiring decisions based on aesthetics. When you look like the brands they want to become, the pitch is already half-won.</div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div>Creative Agency Brand Identity System</div>
+  <div>Lime #D2DB76 · Blush #FFC3CC · Forest #28301C</div>
+  <div>Cormorant Garamond · DM Sans · Space Mono</div>
+</footer>
+
+<script>
+function switchDir(id, btn) {
+  document.querySelectorAll('.dir-panel').forEach(p => p.classList.remove('on'));
+  document.querySelectorAll('.dir-tab').forEach(t => t.classList.remove('on'));
+  document.getElementById('dir-' + id).classList.add('on');
+  btn.classList.add('on');
+}
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id], header');
+const links = document.querySelectorAll('.nav-link');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+      if (active) {
+        active.classList.add('active');
+        active.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+      }
+    }
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('[id]').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
